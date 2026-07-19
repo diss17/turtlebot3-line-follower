@@ -1,0 +1,57 @@
+# Parámetros del Line Follower para TurtleBot3 Burger
+# Ajusta estos valores según tu pista y sensores
+
+ir_sensor_reader:
+  ros__parameters:
+    # Pines GPIO (BCM) para cada sensor TCRT5000 (salida digital DO)
+    pin_left: 17
+    pin_center: 27
+    pin_right: 22
+
+    # Frecuencia de lectura (Hz)
+    publish_rate: 50.0
+
+    # false = LOW detecta línea (típico TCRT5000)
+    # true  = HIGH detecta línea (si ajustaste el potenciómetro al revés)
+    invert: false
+
+    # pull-up interno si el DO del sensor es open-collector
+    pull_up: false
+
+line_follower:
+  ros__parameters:
+    # Velocidad lineal (m/s)
+    linear_speed: 0.10
+
+    # Velocidad angular para giros suaves (rad/s)
+    angular_speed_soft: 0.8
+
+    # Velocidad angular para giros bruscos (rad/s)
+    angular_speed_hard: 2.0
+
+    # Velocidad angular cuando se pierde la línea (rad/s)
+    lost_line_speed: 0.5
+
+    # Tiempo máximo buscando la línea antes de detenerse (segundos)
+    # Debe ser > search_sweep_duration * 2 para alcanzar a alternar
+    lost_line_timeout: 8.0
+
+    # Reducir velocidad lineal en giros
+    slow_on_turn: true
+
+    # Factor de reducción de velocidad en giros (0.0 - 1.0)
+    turn_linear_factor: 0.3
+
+    # --- Modo curva commit (para esquinas de 90°) ---
+    # Velocidad angular mientras se ejecuta una curva commit (rad/s)
+    turn_commit_angular_speed: 2.5
+
+    # Velocidad lineal mientras se ejecuta una curva commit (m/s)
+    turn_commit_linear_speed: 0.05
+
+    # Timeout máximo en modo commit (segundos)
+    turn_commit_timeout: 2.0
+
+    # --- Barrido de búsqueda (cuando no hay dirección conocida) ---
+    # Duración de cada barrido en una dirección antes de alternar (segundos)
+    search_sweep_duration: 3.0
